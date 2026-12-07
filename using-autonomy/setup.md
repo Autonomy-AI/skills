@@ -29,6 +29,8 @@ the config yourself rather than talking to a setup agent.
    `set_env_var` for each required value (read them from the local `.env`).
 4. `list_preview_targets` -> the ways to look at the repository running (e.g. `web`,
    `pnpm dev`, `http://localhost:5173/`); a Storybook is just another target. The
-   setup chat saves them, and tasks start them when they need them.
+   setup chat saves them, and tasks start them when they need them. Add one with
+   `create_preview_target`; a setup that went wrong before READY can be thrown
+   away with `discard_setup`.
 
 If the user wants the *whole app* (not just components), load **full-mode.md**.

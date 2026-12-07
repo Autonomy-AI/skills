@@ -5,6 +5,8 @@
    discover or prototype - it has no code to build.
 2. `start_task(project_id, instruction)` -> returns a `task_id`
    immediately; the work runs in the background.
+   When the user names a Studio workflow, pass its slug as `workflow_slug`;
+   `list_workflows` gives the slugs the project can run.
 3. Poll `get_task(project_id, task_id)` until the status is terminal
    (`COMPLETED` / `DISCARDED`) or it needs input. Don't block - report progress.
    In a chat host that renders MCP Apps (Claude, ChatGPT) the task tools show a
@@ -19,8 +21,8 @@
    corrections. Don't `start_task` again for them: two tasks can't be combined
    once they exist, so that splits one piece of work across several tasks
    permanently. If you're unsure an existing task covers it, `list_tasks` first
-   and ask the user which they mean. (An archived or discarded task can't be
-   continued - start a new one there.)
+   and ask the user which they mean. (On an archived or discarded task,
+   `continue_task` re-opens it and starts a run.)
 
    A follow-up sent while a run is in flight waits for that run and then executes
    as its own turn. Pass `delivery="steer"` to have it join the running turn at
